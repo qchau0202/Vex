@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vex — Track every expense. Keep your data yours.</title>
+  <meta name="description"
+    content="Vex is a private expense tracker. Every entry stays on your device — no accounts, no cloud, no ads." />
+
+  <!-- Google Sans (falls back to system UI fonts if unavailable) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet" />
+
+  <!-- Lucide icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+     NAV
+============================================================ -->
+  <nav class="nav">
+    <a href="#top" class="nav-brand">
+      <!-- <span class="nav-mark"><i data-lucide="wallet"></i></span> -->
+      <img src="assets/vex-logo-white.png" alt="Vex logo" class="nav-logo"/>
+      Vex
+    </a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#top" class="nav-cta">Get notified</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light mode">
+        <i data-lucide="moon" id="themeIcon"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+     HERO
+============================================================ -->
+  <header class="hero" id="top">
+    <img class="line-art hero-bg" id="heroLineArt" alt="" />
+
+    <span class="badge">
+      <span class="dot"></span>
+      Coming soon to iOS
+    </span>
+
+    <h1>Track every expense<br />Keep your data yours</h1>
+    <p class="lede">Vex is your own personal space to log what you spend. No account, no cloud, no one else looking - just your
+      numbers, on your device.</p>
+
+    <ul class="feature-list">
+      <li><i data-lucide="check-circle-2"></i>Add an entry</li>
+      <li><i data-lucide="check-circle-2"></i>Stored only on your phone</li>
+      <li><i data-lucide="check-circle-2"></i>Works fully offline</li>
+    </ul>
+
+    <form class="notify-form" id="notify">
+      <input type="email" placeholder="you@email.com" aria-label="Email address" required />
+      <button type="submit" class="btn-primary">Notify me</button>
+    </form>
+    <p class="form-note">One email, when it's ready. Nothing else.</p>
+
+    <div class="hero-stage">
+      <div class="hero-glow"></div>
+      <img class="hero-phone" id="imgOnboarding" alt="Vex onboarding screen" />
+    </div>
+    <div class="hero-fade"></div>
+  </header>
+
+  <!-- ============================================================
+     FEATURES
+============================================================ -->
+  <section class="features" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow-icon"><i data-lucide="layout-grid"></i></span>
+        <h2>Everything, at a glance.</h2>
+        <p>Three screens are all it takes: log an expense, see it land in your day, and watch your spending take shape
+          over the week.</p>
+      </div>
+
+      <div class="phone-fan">
+        <div class="phone-card side left">
+          <img id="imgHistory" alt="Vex history screen with calendar and daily entries" />
+        </div>
+        <div class="phone-card center">
+          <img id="imgOverview" alt="Vex overview screen with weekly spending chart" />
+          <span class="phone-caption"><i data-lucide="bar-chart-3" style="width:13px;height:13px"></i> Overview</span>
+        </div>
+        <div class="phone-card side right">
+          <img id="imgExpense" alt="Vex new expense entry screen" />
+        </div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="capability">
+          <i data-lucide="pencil"></i>
+          <h3>Manual by design</h3>
+          <p>Type it in yourself - no bank link required, no permissions to grant.</p>
+        </div>
+        <div class="capability">
+          <i data-lucide="tags"></i>
+          <h3>Categories that fit</h3>
+          <p>Shopping, health, monthly bills - category entries however makes sense to you.</p>
+        </div>
+        <div class="capability">
+          <i data-lucide="credit-card"></i>
+          <h3>Cash or bank</h3>
+          <p>Track both payment types separately, without switching apps.</p>
+        </div>
+        <div class="capability">
+          <i data-lucide="history"></i>
+          <h3>A day-by-day record</h3>
+          <p>Scroll back through any date and see exactly what happened.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+     FOOTER
+============================================================ -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <div class="footer-brand">
+          <a href="#top" class="nav-brand">
+      <img src="assets/vex-logo-white.png" alt="Vex logo" class="nav-logo"/>
+      Vex
+    </a>
+        </div>
+        <div class="footer-links">
+          <a href="#top">Overview</a>
+          <a href="#features">Features</a>
+          <a href="#notify">Get notified</a>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>Made by Ly Hung Quoc Chau (Jo)</span>
+        <span id="year"></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ============================================================
+    // ASSET VARIABLES — swap filenames here when final art is ready
+    // ============================================================
+    const ASSETS = {
+      onboarding: 'assets/onboarding.png', // hero screen — "Get started" / branding
+      overview: 'assets/overview.png',   // spending overview + weekly chart
+      history: 'assets/history.png',    // calendar + entry history
+      expense: 'assets/expense.png',    // new expense entry sheet
+      lineArt: 'assets/website-bg.png',   // background illustration
+    };
+    document.getElementById('imgOnboarding').src = ASSETS.onboarding;
+    document.getElementById('imgOverview').src = ASSETS.overview;
+    document.getElementById('imgHistory').src = ASSETS.history;
+    document.getElementById('imgExpense').src = ASSETS.expense;
+    document.getElementById('heroLineArt').src = ASSETS.lineArt;
+
+    // ============================================================
+    // Theme toggle (dark / light) — in-memory + prefers-color-scheme
+    // ============================================================
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+
+    function setTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      themeIcon.setAttribute('data-lucide', theme === 'dark' ? 'moon' : 'sun');
+      lucide.createIcons();
+    }
+
+    setTheme(prefersLight ? 'light' : 'dark');
+
+    toggleBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+    });
+
+    // ============================================================
+    // Mocked notify form — no backend, just a friendly confirmation
+    // ============================================================
+    document.getElementById('notify').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button');
+      const original = btn.textContent;
+      btn.textContent = "You're on the list";
+      btn.disabled = true;
+      setTimeout(() => { btn.textContent = original; btn.disabled = false; }, 2600);
+    });
+
+    document.getElementById('year').textContent = `© ${new Date().getFullYear()} Vex`;
+
+    lucide.createIcons();
+  </script>
+
+</body>
+
+</html>
