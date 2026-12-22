@@ -215,24 +215,13 @@
       setTheme(next);
     });
 
-    // ============================================================
-    // Mocked beta sign-up form — swap with your backend/Formspree/Sheet endpoint
-    // ============================================================
-    document.getElementById('betaForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const input = e.target.querySelector('input');
-      const btn = e.target.querySelector('button');
-      const original = btn.textContent;
-      btn.textContent = "Request received!";
-      btn.disabled = true;
-      input.value = "";
-      setTimeout(() => { btn.textContent = original; btn.disabled = false; }, 3000);
-    });
-
     document.getElementById('year').textContent = `© ${new Date().getFullYear()} Vex`;
 
     lucide.createIcons();
 
+    // ============================================================
+    // Real Beta Waitlist Submission -> Cloudflare Worker
+    // ============================================================
     const WAITLIST_ENDPOINT = "https://vex-waitlist-api.quocchau4729.workers.dev";
 
     document.getElementById("betaForm").addEventListener("submit", async (e) => {
@@ -240,6 +229,7 @@
       const input = e.target.querySelector("input");
       const btn = e.target.querySelector("button");
       const original = btn.textContent;
+      const email = input.value.trim();
 
       btn.textContent = "Sending...";
       btn.disabled = true;
@@ -248,14 +238,15 @@
         const res = await fetch(WAITLIST_ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email: input.value.trim() }),
+          body: JSON.stringify({ email }),
         });
 
-        if (!res.ok) throw new Error("Request failed");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
         btn.textContent = "Request received!";
         input.value = "";
-      } catch {
+      } catch (err) {
+        console.error("Waitlist error:", err);
         btn.textContent = "Try again";
       } finally {
         setTimeout(() => {
