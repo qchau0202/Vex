@@ -1,6 +1,8 @@
-# Vex - Local-first Expense Tracker
+# Vex (Beta) - Mobile-First PWA Expense Tracker
 
-A lightweight, accountless personal finance app built with Expo and React Native. All data is kept completely private and stored locally on your device-no third-party databases, no cloud sync, and no sign-ups required.
+A lightweight personal finance Progressive Web App (PWA) designed for mobile-first expense tracking. Currently in **closed beta**, Vex focuses on fast daily logging and clear spending visibility while accounts are manually provisioned for early testers.
+
+- **Beta App Link:** [https://vex.quocchau4729.workers.dev/](https://vex.quocchau4729.workers.dev/) *(best experienced on mobile phones; add to your home screen for an app-like feel)*
 
 ---
 
@@ -17,12 +19,17 @@ A lightweight, accountless personal finance app built with Expo and React Native
 
 ## Features
 
-- **100% Private & Offline-first** - All financial data lives entirely on your device local storage.
-- **Accountless by Design** - No email, no passwords; start tracking instantly with only your name.
+- **PWA & Mobile-First** - Installable from the browser to your phone's home screen, built primarily around mobile workflows.
+- **Closed Beta Onboarding** - Accounts are currently created manually by the maintainer for invited testers.
 - **Visual Analytics** - Clear bar charts and breakdown meters for expenses and income.
-- **Fast Logging** - Fast and intuitive entry flow for expenses and categories.
+- **Fast Logging** - Quick, low-friction entry flow for expenses and categories.
 - **History & Calendar View** - Browse past transactions easily with custom date ranges and filters.
 - **Custom Categories** - Organize spending habits around your personal workflow.
 
 ---
-_Note: This app is currently MVP and has not been published to Appstore or Google Play Store, contact me for more information!_
+
+## Early Access & Feedback
+
+Want to be one of the first users and recommend new features? Sign up through the Vex landing page beta form or reach out directly to request a manually provisioned account.
+
+_Note: This release is a **Beta** build in closed testing (not yet published on the App Store or Google Play Store). Behavior, storage, and account flows may change as feedback is incorporated._
