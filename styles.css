@@ -495,6 +495,39 @@
   }
 
   /* ============================================================
+   BETA SIGNUP
+============================================================ */
+.beta-signup {
+  padding: 96px 32px;
+  border-top: 1px solid var(--border);
+}
+
+.beta-signup .section-head {
+  max-width: 580px;
+  margin: 0 auto 28px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.beta-signup .eyebrow-icon {
+  margin-bottom: 18px;
+}
+
+.beta-signup h2 {
+  text-wrap: balance;
+}
+
+.beta-signup .notify-form {
+  margin: 0 auto 8px;
+}
+
+.beta-signup .form-note {
+  text-align: center;
+}
+
+  /* ============================================================
      FOOTER
   ============================================================ */
   footer {

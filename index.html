@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vex — Track every expense. Keep your data yours.</title>
+  <title>Vex (Beta) - Track every expense. Keep your data yours.</title>
   <meta name="description"
-    content="Vex is a private expense tracker. Every entry stays on your device — no accounts, no cloud, no ads." />
+    content="Vex is a private expense tracker built as a Progressive Web App (PWA). Currently in closed beta for mobile users — no accounts, no cloud, no ads." />
 
   <!-- Google Sans (falls back to system UI fonts if unavailable) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,7 +32,8 @@
     </a>
     <div class="nav-links">
       <a href="#features">Features</a>
-      <a href="#top" class="nav-cta">Get notified</a>
+      <a href="#beta-signup">Join Beta</a>
+      <a href="https://vex.quocchau4729.workers.dev/" target="_blank" rel="noopener noreferrer" class="nav-cta">Go to Application</a>
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light mode">
         <i data-lucide="moon" id="themeIcon"></i>
       </button>
@@ -47,24 +48,25 @@
 
     <span class="badge">
       <span class="dot"></span>
-      Coming soon to iOS
+      Beta Version · Closed Testing
     </span>
 
     <h1>Track every expense<br />Keep your data yours</h1>
-    <p class="lede">Vex is your own personal space to log what you spend. No account, no cloud, no one else looking - just your
-      numbers, on your device.</p>
+    <p class="lede">Vex is your own personal space to log what you spend, built as a lightweight Progressive Web App (PWA). No account, no cloud, no one else looking - just your numbers, on your device.</p>
 
     <ul class="feature-list">
-      <li><i data-lucide="check-circle-2"></i>Add an entry</li>
-      <li><i data-lucide="check-circle-2"></i>Stored only on your phone</li>
-      <li><i data-lucide="check-circle-2"></i>Works fully offline</li>
+      <li><i data-lucide="check-circle-2"></i>Add an entry in seconds</li>
+      <li><i data-lucide="check-circle-2"></i>Stored directly on your device</li>
+      <li><i data-lucide="check-circle-2"></i>Installable as a PWA</li>
     </ul>
 
-    <form class="notify-form" id="notify">
-      <input type="email" placeholder="you@email.com" aria-label="Email address" required />
-      <button type="submit" class="btn-primary">Notify me</button>
-    </form>
-    <p class="form-note">One email, when it's ready. Nothing else.</p>
+    <div class="hero-cta">
+      <a href="https://vex.quocchau4729.workers.dev/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;">
+        Go to Application
+        <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
+      </a>
+    </div>
+    <p class="form-note">Currently in closed beta · Works best on mobile phones (add to your home screen for the best experience).</p>
 
     <div class="hero-stage">
       <div class="hero-glow"></div>
@@ -107,7 +109,7 @@
         <div class="capability">
           <i data-lucide="tags"></i>
           <h3>Categories that fit</h3>
-          <p>Shopping, health, monthly bills - category entries however makes sense to you.</p>
+          <p>Shopping, health, monthly bills - categorize entries however makes sense to you.</p>
         </div>
         <div class="capability">
           <i data-lucide="credit-card"></i>
@@ -124,6 +126,24 @@
   </section>
 
   <!-- ============================================================
+     BETA SIGNUP
+============================================================ -->
+  <section class="beta-signup" id="beta-signup" style="padding: 80px 0; text-align: center;">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Want to be one of our first users?</h2>
+        <p>Join the closed beta to get early access and recommend new features. Sign up below and we'll set up your account manually.</p>
+      </div>
+
+      <form class="notify-form" id="betaForm" style="margin: 24px auto 12px; justify-content: center;">
+        <input type="email" placeholder="you@email.com" aria-label="Email address" required />
+        <button type="submit" class="btn-primary">Sign up</button>
+      </form>
+      <p class="form-note">We'll review your request and send your login details directly once your account is ready.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
      FOOTER
 ============================================================ -->
   <footer>
@@ -131,14 +151,15 @@
       <div class="footer-row">
         <div class="footer-brand">
           <a href="#top" class="nav-brand">
-      <img src="assets/vex-logo-white.png" alt="Vex logo" class="nav-logo"/>
-      Vex
-    </a>
+            <img src="assets/vex-logo-white.png" alt="Vex logo" class="nav-logo"/>
+            Vex
+          </a>
         </div>
         <div class="footer-links">
           <a href="#top">Overview</a>
           <a href="#features">Features</a>
-          <a href="#notify">Get notified</a>
+          <a href="#beta-signup">Join Beta</a>
+          <a href="https://vex.quocchau4729.workers.dev/" target="_blank" rel="noopener noreferrer">Go to Application</a>
         </div>
       </div>
       <div class="footer-meta">
@@ -187,15 +208,17 @@
     });
 
     // ============================================================
-    // Mocked notify form — no backend, just a friendly confirmation
+    // Mocked beta sign-up form — swap with your backend/Formspree/Sheet endpoint
     // ============================================================
-    document.getElementById('notify').addEventListener('submit', (e) => {
+    document.getElementById('betaForm').addEventListener('submit', (e) => {
       e.preventDefault();
+      const input = e.target.querySelector('input');
       const btn = e.target.querySelector('button');
       const original = btn.textContent;
-      btn.textContent = "You're on the list";
+      btn.textContent = "Request received!";
       btn.disabled = true;
-      setTimeout(() => { btn.textContent = original; btn.disabled = false; }, 2600);
+      input.value = "";
+      setTimeout(() => { btn.textContent = original; btn.disabled = false; }, 3000);
     });
 
     document.getElementById('year').textContent = `© ${new Date().getFullYear()} Vex`;
